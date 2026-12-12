@@ -24,8 +24,9 @@ body {
   z-index: 0;
 }
 
+/* Even top & bottom spacing around parallax and shop sections */
 .content {
-  padding: 60px 300px;
+  padding: 45px 300px;
   background-color: rgb(48, 48, 48);
 }
 
@@ -79,13 +80,13 @@ body {
   border-radius: 7px;
 }
 
-/* Single unified flex row holding both X and Instagram embeds */
+/* Single unified flex row holding both X and Instagram embeds — 0 bottom margin so .content controls parallax gap */
 .iframe-social-container {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   gap: 30px;
-  margin: 30px 15px 15px 15px;
+  margin: 30px 15px 0 15px;
 }
 
 /* Shared outer glowing card styling */
@@ -95,8 +96,9 @@ body {
   min-width: 0;
   position: relative;
   overflow: hidden;
-  border-radius: 13px;
+  border-radius: 14px;
   box-sizing: border-box;
+  isolation: isolate;
 }
 
 /* 1. X Outer Box */
@@ -113,7 +115,7 @@ body {
   align-items: center;
   border: 2px solid #e1306c !important;
   box-shadow: 0 0 10px #e1306c;
-  background-color: #ffffff;
+  background-color: #000000;
 }
 
 /* Keep video/thumbnail in true colors */
@@ -133,12 +135,13 @@ body {
   box-shadow: none !important;
 }
 
-/* Base iframe defaults before JS applies exact scale */
+/* Base iframe defaults — border-radius: 0 lets .twitterborder clip the +4px bleed cleanly */
 .iframe-social-container .twitterborder iframe,
 .iframe-social-container .instagramborder iframe {
   margin: 0 !important;
   border: none !important;
   box-shadow: none !important;
+  border-radius: 0 !important;
   display: block !important;
 }
 
@@ -158,29 +161,49 @@ body {
   padding: 10px;
 }
 
-/* Spreadshop Outer Frame — expands naturally to full content height */
+/* Spreadshop Outer Frame — locked to 1:1 scroll with grey background and reserved height */
 .shopborder {
   position: relative;
   width: 100%;
+  min-height: 900px;
+  margin: 0 auto;
   padding: 12px;
   border-radius: 13px;
   border: 2px solid #ffffff;
   box-shadow: 0 0 10px rgba(255, 255, 255, 0.45);
   background-color: #ffffff;
   overflow: hidden;
+  overflow-anchor: none;
+  contain: layout style;
   box-sizing: border-box;
+  transform: translateZ(0);
 }
 
+#myShop,
 .myShop {
-  position: relative;
-  width: 100%;
-  overflow: visible;
+  position: relative !important;
+  width: 100% !important;
+  min-height: 876px;
+  overflow: visible !important;
   border-radius: 8px;
+  transform: none !important;
+}
+
+/* Prevent Spreadshop's internal sticky/fixed header or wrapper from floating independently during scroll */
+#myShop header,
+#myShop [class*="Header"],
+#myShop [class*="sticky"],
+.myShop header,
+.myShop [class*="Header"],
+.myShop [class*="sticky"] {
+  position: relative !important;
+  top: auto !important;
+  transform: none !important;
 }
 
 @media screen and (max-width: 1600px) {
   .content {
-    padding: 60px 200px;
+    padding: 45px 200px;
   }
 }
 
@@ -191,7 +214,7 @@ body {
   }
 
   .content {
-    padding: 60px;
+    padding: 45px 60px;
   }
 
   .parallax {
@@ -211,11 +234,20 @@ body {
     width: 100% !important;
     flex: none;
   }
+
+  .shopborder {
+    min-height: 650px;
+  }
+
+  #myShop,
+  .myShop {
+    min-height: 626px;
+  }
 }
 
 @media screen and (max-width: 500px) {
   .content {
-    padding: 10px;
+    padding: 20px 10px;
   }
 }
 
