@@ -1,201 +1,245 @@
 body {
-    text-align:center;
-    color: #ffffff;
-    background-color: rgb(48, 48, 48);
-    margin: 10px;
-    font-family: 'Work Sans', sans-serif;
-    font-size: 20px;
-  }
-
-  :root
-  {
-    --fadeInTime: 0s;
-  }
-  
-  .parallax {
-      min-height: 1000px;
-      background-position: center top;
-      background-repeat: no-repeat;
-      background-size: cover;    
-      animation: ease 1s;
-      -webkit-animation: fadeIn ease var(--fadeInTime);
-      -moz-animation: fadeIn ease var(--fadeInTime);
-      -o-animation: fadeIn ease var(--fadeInTime);
-      -ms-animation: fadeIn ease var(--fadeInTime);
-      z-index: 0;
-  }
-  .content {
-      padding: 60px 300px;
-      background-color: rgb(48, 48, 48);
-  }
-  .parallax.bg-01 {
-      background-image: url(..//img/rudeoff\ Banner-min.png);
-  }
-  .parallax.r {
-    background-image: url(..//img/rudeoff\ Banner\ Logo-min.png);
+  text-align: center;
+  color: #ffffff;
+  background-color: rgb(48, 48, 48);
+  margin: 10px;
+  font-family: 'Work Sans', sans-serif;
+  font-size: 20px;
 }
-  .parallax.bg-02 {
-      background-image: url(..//img/BF4.png);
-  }
-  .parallax.bg-03 {
-      background-image: url(http://drive.google.com/uc?export=view&id=1ZEfj9t62eSju6yr7ikTSZfZ6V6ev4Fcn);
-  }
 
-.iframe-marg
-{
+:root {
+  --fadeInTime: 0s;
+}
+
+.parallax {
+  min-height: 1000px;
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-size: cover;
+  animation: ease 1s;
+  -webkit-animation: fadeIn ease var(--fadeInTime);
+  -moz-animation: fadeIn ease var(--fadeInTime);
+  -o-animation: fadeIn ease var(--fadeInTime);
+  -ms-animation: fadeIn ease var(--fadeInTime);
+  z-index: 0;
+}
+
+.content {
+  padding: 60px 300px;
+  background-color: rgb(48, 48, 48);
+}
+
+.parallax.bg-01 {
+  background-image: url(..//img/rudeoff\ Banner-min.png);
+}
+
+.parallax.r {
+  background-image: url(..//img/rudeoff\ Banner\ Logo-min.png);
+}
+
+.parallax.bg-02 {
+  background-image: url(..//img/BF4.png);
+}
+
+.parallax.bg-03 {
+  background-image: url(http://google.com);
+}
+
+.iframe-marg {
   margin: 15px;
 }
 
 .iframe-container {
- 
-  padding-top: 56.25%; /* 16:9  */
+  padding-top: 56.25%; /* 16:9 */
   position: relative;
-  /*margin: 10px;*/
 }
 
 .iframe-container iframe {
-   border: 0;
-   height: 100%;
-   left: 0;
-   position: absolute;
-   top: 0;
-   width: 100%;   
+  border: 0;
+  height: 100%;
+  left: 0;
+  position: absolute;
+  top: 0;
+  width: 100%;
 }
 
-.iframe-container .ytborder iframe 
-{
+.iframe-container .ytborder iframe {
   border: 2px solid;
   border-color: #c4302b;
   box-shadow: 0 0 10px #c4302b;
   outline: none;
   border-radius: 7px;
-  
 }
 
-.iframe-container .twitchborder iframe 
-{
+.iframe-container .twitchborder iframe {
   border: 2px solid;
-  border-color: #6441a5 ;
-  box-shadow: 0 0 10px #6441a5 ;
+  border-color: #6441a5;
+  box-shadow: 0 0 10px #6441a5;
   outline: none;
   border-radius: 7px;
 }
 
-.iframe-social-container
-{
-  max-height: 700px;
-  margin: 15px;
+/* Single unified flex row holding both X and Instagram embeds */
+.iframe-social-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 30px;
+  margin: 30px 15px 15px 15px;
 }
 
-.iframe-social-container .twitterborder iframe 
-{
-  border: 2px solid !important;
-  border-color: #00acee !important ;
-  box-shadow: 0 0 10px #00acee  ;
-  outline: none;
-  border-radius: 7px;
+/* Shared outer glowing card styling */
+.iframe-social-container .twitterborder,
+.iframe-social-container .instagramborder {
+  flex: 1 1 0;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+  border-radius: 13px;
+  box-sizing: border-box;
 }
 
-.iframe-social-container .instagramborder iframe 
-{
-  border: 2px solid !important;
-  border-color: #3f729b !important;
-  box-shadow: 0 0 10px #3f729b !important;
-  outline: none!important;
-  border-radius: 7px !important;
+/* 1. X Outer Box */
+.iframe-social-container .twitterborder {
+  border: 2px solid #00acee !important;
+  box-shadow: 0 0 10px #00acee;
+  background-color: #000000;
 }
 
-  .column
-  {
-    float: left;
-    width: 50%;
-    padding: 0px;
+/* 2. Instagram Outer Box */
+.iframe-social-container .instagramborder {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid #e1306c !important;
+  box-shadow: 0 0 10px #e1306c;
+  background-color: #ffffff;
+}
+
+/* Keep video/thumbnail in true colors */
+.iframe-social-container .instagramborder iframe {
+  filter: none;
+}
+
+/* Neutralize outer wrapper divs so only the iframe scales */
+.iframe-social-container .twitterborder .twitter-tweet,
+.iframe-social-container .instagramborder blockquote.instagram-media {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Base iframe defaults before JS applies exact scale */
+.iframe-social-container .twitterborder iframe,
+.iframe-social-container .instagramborder iframe {
+  margin: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+  display: block !important;
+}
+
+.column {
+  float: left;
+  width: 50%;
+  padding: 0px;
+}
+
+.row:after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+.column .iframe-container .iframe {
+  padding: 10px;
+}
+
+/* Spreadshop Outer Frame — expands naturally to full content height */
+.shopborder {
+  position: relative;
+  width: 100%;
+  padding: 12px;
+  border-radius: 13px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.45);
+  background-color: #ffffff;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.myShop {
+  position: relative;
+  width: 100%;
+  overflow: visible;
+  border-radius: 8px;
+}
+
+@media screen and (max-width: 1600px) {
+  .content {
+    padding: 60px 200px;
   }
-  .row:after
-  {
-    content: "";
-    display: table;
-    clear: both;
-  }
-  .column .iframe-container .iframe
-  {
-      padding: 10px;
+}
+
+@media screen and (max-width: 1140px) {
+  .column {
+    width: 100%;
+    padding: 10px 0px;
   }
 
-  .instagram-media
-  {
-     width: 100% !important;
-     height: 700px;
-     background: black !important;
+  .content {
+    padding: 60px;
   }
 
-  .myShop
-  {
-      position: relative;
-      overflow: auto;
+  .parallax {
+    min-height: 500px;
   }
 
-  @media screen and (max-width: 1600px)
-  {
-    .content
-    {
-      padding: 60px 200px;
-    }
+  .parallax.bg-02 {
+    background-position: top !important;
   }
 
-  @media screen and (max-width: 1140px)
-  {
-      .column
-      {
-          width: 100%;
-          padding: 10px 0px;
-      }
-
-      .content
-      {
-          padding: 60px;
-      }
-
-      .parallax
-      {
-        min-height: 500px;
-        
-      }
-      .parallax.bg-02
-      {
-        background-position: top !important;
-      }
+  .iframe-social-container {
+    flex-direction: column;
   }
 
-  @media screen and (max-width: 500px)
-  {
-    .content
-    {
-      padding: 10px;
-    }
+  .iframe-social-container .twitterborder,
+  .iframe-social-container .instagramborder {
+    width: 100% !important;
+    flex: none;
   }
+}
 
-  @keyframes fadeIn {
-    0% {opacity:0;}
-    100% {opacity:1;}
-    }
-    
-    @-moz-keyframes fadeIn {
-    0% {opacity:0;}
-    100% {opacity:1;}
-    }
-    
-    @-webkit-keyframes fadeIn {
-    0% {opacity:0;}
-    100% {opacity:1;}
-    }
-    
-    @-o-keyframes fadeIn {
-    0% {opacity:0;}
-    100% {opacity:1;}
-    }
-    
-    @-ms-keyframes fadeIn {
-    0% {opacity:0;}
-    100% {opacity:1;}
-    }
+@media screen and (max-width: 500px) {
+  .content {
+    padding: 10px;
+  }
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@-moz-keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@-webkit-keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@-o-keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@-ms-keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
