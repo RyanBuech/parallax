@@ -87,13 +87,16 @@
             <a href="https://myspreadshop.com">rudeoff</a>
           </div>
         </div>
-        <script>
+       <script>
           var shopHost = 'rudeoff' + '.' + 'myspreadshop.com';
           var spread_shop_config = {
             shopName: 'rudeoff',
             locale: 'us_US',
             prefix: ['https:/', shopHost].join('/'),
-            baseId: 'myShop'
+            baseId: 'myShop',
+            updateMetadata: false,
+            usePushState: true,
+            pushStateBaseUrl: '/index.html'
           };
           (function () {
             var s = document.createElement('script');
@@ -107,7 +110,7 @@
 
     <div class="content">
       © rudeoff 2026
-    </div>    
+    </div>
   </div>
 
   <script>
